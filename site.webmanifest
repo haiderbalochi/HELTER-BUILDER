@@ -1,0 +1,12 @@
+{
+  "name": "Haider Baloch — Web & App Developer",
+  "short_name": "Haider Baloch",
+  "description": "Independent Full-Stack Web & App Developer based in Lahore, Pakistan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

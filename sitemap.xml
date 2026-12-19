@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://haiderbaloch.cv/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://haiderbaloch.cv/assets/avatar.webp</image:loc>
+      <image:title>Haider Baloch — Web &amp; App Developer in Lahore, Pakistan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://haiderbaloch.cv/assets/tarkplace.webp</image:loc>
+      <image:title>TarkPlace Wireless Audio Ecommerce Storefront by Haider Baloch</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://haiderbaloch.cv/assets/untouch.jpg</image:loc>
+      <image:title>Untouch Restaurant Storefront by Haider Baloch</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://haiderbaloch.cv/assets/aut0max.webp</image:loc>
+      <image:title>Aut0max AI Video Automation Product Site by Haider Baloch</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haiderbaloch.cv/cv</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

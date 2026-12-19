@@ -1,0 +1,32 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/github", "destination": "https://github.com/haiderbalochi", "permanent": false },
+    { "source": "/gh", "destination": "https://github.com/haiderbalochi", "permanent": false },
+    { "source": "/x", "destination": "https://x.com/mhaiderbaloch", "permanent": false },
+    { "source": "/twitter", "destination": "https://x.com/mhaiderbaloch", "permanent": false },
+    { "source": "/youtube", "destination": "https://www.youtube.com/@haiderbaloch021", "permanent": false },
+    { "source": "/yt", "destination": "https://www.youtube.com/@haiderbaloch021", "permanent": false },
+    { "source": "/whatsapp", "destination": "https://wa.me/923257944372", "permanent": false },
+    { "source": "/wa", "destination": "https://wa.me/923257944372", "permanent": false },
+    { "source": "/email", "destination": "mailto:haider.dev.leads@gmail.com", "permanent": false },
+    { "source": "/mail", "destination": "mailto:haider.dev.leads@gmail.com", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
