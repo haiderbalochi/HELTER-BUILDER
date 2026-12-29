@@ -96,3 +96,41 @@ h1{font-size:min(21vw,110px)}.baseline{display:none}.switch{bottom:-5%}.actions{
 .hero .art{animation:pass linear both;animation-timeline:--hero;animation-range:exit 0% exit 95%}
 @keyframes pass{to{transform:translate(-60%,-10%) scale(1.7) rotate(56deg);opacity:.15;filter:blur(9px)}}
 }}
+
+/* Light trails around the interactive sculpture */
+[hidden]{display:none!important}
+.orbit{position:absolute;inset:0;pointer-events:none;transform:rotate(-29deg) scaleY(.44) scaleX(1.14);border-radius:50%;border:1px solid #ff682a61;box-shadow:0 0 26px #ff602715,inset 0 0 28px #ff602714}
+.orbit i{position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(transparent 74%,#ff4d1226 84%,#ff631aff 99%,#fff 100%);mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:drift 8s linear infinite}
+.orbit i:nth-child(2){inset:-5%;opacity:.46;animation-duration:14s;animation-direction:reverse}
+.orbit i:nth-child(3){inset:6%;animation-delay:-5s;opacity:.74}
+.art:before{content:'';position:absolute;inset:3%;background:radial-gradient(ellipse,#ff4e1230,transparent 68%);pointer-events:none}
+#dust{opacity:.8}
+#gallery{gap:48px 28px;align-items:start}
+.project .scene{position:relative;display:grid;place-items:center;isolation:isolate;padding:8% 7%;background:radial-gradient(ellipse at 18% 7%,var(--hue,#998a78),transparent 86%),#181819;border:1px solid #ffffff20;margin-bottom:20px}
+.project:nth-child(2){--hue:#a84322}.project:nth-child(3){--hue:#3a5881}.project:nth-child(4){--hue:#85565a}.project:nth-child(5){--hue:#6945a5}
+.scene img{box-shadow:0 22px 48px #0008;border-radius:8px;transition:transform .45s cubic-bezier(.15,.8,.3,1);object-fit:cover}
+.scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff26,transparent 47%);opacity:0;transition:opacity .25s}
+.look{position:absolute;left:clamp(42px,var(--mx,50%),100% - 42px);top:clamp(42px,var(--my,50%),100% - 42px);display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#111;font-weight:650;font-size:14px;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;z-index:1;transition:opacity .22s,transform .22s}
+@media(pointer:fine){.scene:hover .look{opacity:1;transform:translate(-50%,-50%) scale(1)}.scene:hover:after{opacity:1}}
+.project h3{margin-top:8px}.project p{font-size:15px;margin:8px 0 0;max-width:56ch}
+@media(min-width:801px){
+.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.85fr 1fr;column-gap:5vw;align-items:center}
+.project:first-child .scene{grid-row:1/4;margin:0}
+.project:first-child small{align-self:end}
+.project:first-child h3{font-size:4vw;line-height:1.05;align-self:center}
+.project:first-child p{align-self:start;font-size:1.2vw}
+.project:first-child{grid-template-rows:1fr auto 1fr}
+}
+dialog:has(.workspace){width:min(870px,95vw);padding:clamp(18px,4vw,46px);background:radial-gradient(ellipse at top right,#261912,transparent 47%),#121213}
+.workspace h3{font-size:clamp(28px,4vw,42px)}
+.workspace #user{font-size:13px}
+#summary,.filters{display:grid;gap:10px;margin:18px 0;grid-template-columns:repeat(4,1fr)}
+#summary div{border:1px solid var(--line);border-radius:14px;background:#ffffff06;padding:16px}
+#summary b{display:block;font-size:30px;letter-spacing:-.05em;margin-top:8px;font-weight:540}
+.filters{grid-template-columns:1.7fr 1fr}
+.workspace .row{font-size:13px;color:#aaa;text-align:left}
+.workspace .row span:first-child{flex:1;min-width:0}
+.workspace .row b{font-size:17px;line-height:1.8;color:#fff}
+.workspace .row:hover b{color:var(--accent)}
+.state{border-radius:16px;background:#ffffff09;color:#ddd;padding:6px 11px}
+@media(max-width:600px){#summary{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}.workspace .row{gap:6px}.state{font-size:11px}.orbit{transform:rotate(-29deg) scaleY(.48) scaleX(1.05)}.workspace .actions{gap:6px}.workspace .pill{font-size:12px;padding:0 12px}}

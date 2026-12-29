@@ -26,9 +26,24 @@ document.addEventListener('click',e=>{
  osc.connect(g).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.09)
  }
 })
-$('#gallery').innerHTML=projects.slice(0,4).map(([name,cat,,img],i)=>`<button class="project" data-project="${i}"><div><img loading="lazy" src="assets/${img}" alt="${name} preview"></div><small>${cat}</small><h3>${name} ↗</h3></button>`).join('')
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+$('.art').insertAdjacentHTML('afterbegin','<div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>')
+$('#gallery').innerHTML=projects.slice(0,5).map(([name,cat,desc,img],i)=>`<button class="project" data-project="${i}"><div class="scene"><img loading="lazy" src="assets/${img}" alt="${name} preview"><span class="look">View ↗</span></div><small>0${i+1} &nbsp; / &nbsp; ${cat}</small><h3>${name} ↗</h3><p>${desc}</p></button>`).join('')
+if(!reduceMotion.matches && matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.scene').forEach(scene=>{
+  const img=scene.querySelector('img')
+  scene.onpointermove=e=>{
+   const rect=scene.getBoundingClientRect()
+   const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height
+   scene.style.setProperty('--mx',x*100+'%')
+   scene.style.setProperty('--my',y*100+'%')
+   img.style.transform='perspective(1000px) rotateX('+(0.5-y)*11+'deg) rotateY('+(x-0.5)*14+'deg) scale(1.055)'
+  }
+  scene.onpointerleave=()=>img.style.transform=''
+ })
+}
 const row=(name,i,attr)=>`<button class="row" data-${attr}="${i}"><small>${String(i+1).padStart(2,'0')}</small><strong>${name}</strong>↗</button>`
-$('#archive').innerHTML=projects.slice(4).map(([name],i)=>row(name,i+4,'project')).join('')
+$('#archive').innerHTML=projects.slice(5).map(([name],i)=>row(name,i+5,'project')).join('')
 $('#more').onclick=()=>{let a=$('#archive');a.hidden=!a.hidden;$('#more').textContent=a.hidden?'View all projects ＋':'Show fewer −'}
 $('#skills').innerHTML=Object.keys(services).map((n,i)=>row(n,i,'skill')).join('')
 const processSteps=['Define the audience, core features, budget and launch date.','Map the pages and test a clickable prototype.','Build the interface, database and integrations.','Check real devices, accessibility, checkout and speed.','Publish, hand over access and start technical support.']
@@ -52,7 +67,7 @@ document.addEventListener('click',e=>{
  if(start!=null||plan!=null)brief('',plan)
  if(portal!=null)inbox()
 })
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!reduceMotion.matches){
 const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(isIntersecting){target.animate([{opacity:0,transform:'translateY(42px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'none'}],{duration:680,easing:'ease-out'});reveal.unobserve(target)}
 }))

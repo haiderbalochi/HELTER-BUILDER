@@ -70,7 +70,11 @@ function createTicket(data){
 }
 function inbox(wantAdmin=false){
  if(!session)return login(()=>inbox(wantAdmin))
- show('<h3>Client portal</h3><div class="actions"><button id="exit" class="pill">Sign out</button><button class="pill hot" data-start>New request</button></div><p id="user"></p><div id="tickets">Loading tickets…</div>')
+ show(`<div class="workspace"><small id="roleTitle">Client portal</small><h3>Project inbox</h3>
+ <div class="actions"><button class="pill hot" data-start>New request ↗</button><button class="pill" id="edit" hidden>Package prices</button><button id="exit" class="pill">Sign out</button></div>
+ <p id="user"></p><div id="summary"></div>
+ <div class="filters"><input type="search" aria-label="Search tickets" placeholder="Search by project or ticket ID"><select aria-label="Filter by status"><option value="">All statuses</option>${statuses.map(s=>'<option>'+s+'</option>').join('')}</select></div>
+ <div id="tickets" aria-live="polite">Loading tickets…</div></div>`)
  $('#exit').onclick=()=>{request(auth+'logout','POST').catch(()=>{});save(null);dialog.close()}
  const v=version
  run(async()=>{
@@ -78,19 +82,39 @@ function inbox(wantAdmin=false){
  if(v!==version)return
  admin=a.length>0
  $('#user').textContent=session.user.email
+ const search=$('.filters input'),filter=$('.filters select')
  if(admin){
- $('#panel h3').textContent='Studio admin'
- $('#user').insertAdjacentHTML('afterend','<button class="pill" id="edit">Edit package prices</button>')
+ $('#roleTitle').textContent='Studio admin'
+ $('#edit').hidden=false
  $('#edit').onclick=editPrices
+ search.placeholder='Search by client, project or ticket ID'
  }else if(wantAdmin)$('#user').textContent+=' · Client access only'
+ let list=[],seen='',busy=false
+ const render=()=>{
+ const query=search.value.trim().toLowerCase()
+ const rows=list.filter(t=>(!filter.value||filter.value===t.status)&&
+  [t.subject,admin?t.contact:'','HB-'+t.id].join(' ').toLowerCase().includes(query))
+ const area=$('#tickets')
+ area.innerHTML=rows.map(t=>`<button class="row"><span><small>HB-${esc(t.id.slice(0,8))} · ${new Date(t.created_at).toLocaleDateString('en-GB')}</small><br><b>${esc(t.subject)}</b>${admin?'<br>'+esc(t.contact):''}</span><span class="state">${esc(t.status)}</span>↗</button>`).join('')||
+ (list.length?'<p>No matching tickets. Try another filter.</p>':'<p>No requests yet. New projects and support conversations will appear here.</p>')
+ area.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>thread(rows[i]))
+ }
+ search.oninput=filter.onchange=render
  async function refresh(){
- const list=await request(rest+'tickets?select=*&order=created_at.desc')
- if(v!==version)return
- $('#tickets').innerHTML=list.map(t=>`<button class="row"><span>${esc(t.subject)}<br><small>HB-${t.id.slice(0,8)} · ${esc(t.status)}</small>${admin?'<br>'+esc(t.contact):''}</span>↗</button>`).join('')||'<p>No tickets yet.</p>'
- Array.from($('#tickets').children).forEach((b,i)=>{if(list[i])b.onclick=()=>thread(list[i])})
+ if(busy)return
+ busy=true
+ try{
+ const data=await request(rest+'tickets?select=*&order=created_at.desc')
+ if(v!==version||seen===JSON.stringify(data))return
+ list=data;seen=JSON.stringify(data)
+ const awaiting=list.filter(t=>t.status==='Pending').length
+ const finished=list.filter(t=>['Closed','Completed'].includes(t.status)).length
+ $('#summary').innerHTML=[['Total',list.length],['Pending',awaiting],['Active',list.length-awaiting-finished],['Finished',finished]].map(([title,n])=>'<div><small>'+title+'</small><b>'+n+'</b></div>').join('')
+ render()
+ }finally{busy=false}
  }
  await refresh()
- if(v===version){let timer=setInterval(()=>{if(!document.hidden)run(refresh)},15000);cleanup=()=>clearInterval(timer)}
+ if(v===version){let timer=setInterval(()=>{if(!document.hidden&&session)run(refresh)},15000);cleanup=()=>clearInterval(timer)}
  })
 }
 function editPrices(){
