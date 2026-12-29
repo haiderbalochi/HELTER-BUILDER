@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haiderbaloch.cv/sitemap.xml
+Sitemap: https://www.haiderbaloch.cv/sitemap.xml
