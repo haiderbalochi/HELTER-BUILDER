@@ -34,8 +34,8 @@ const advisor=(()=>{
  return q=>{
   const intent=classify(q),app=/android|\bapp\b|mobile app/i.test(q)
   const web=/website|\bweb\b/i.test(q)
-  const match=q.replaceAll(',','').match(/\b\d{1,7}k?\b/i)?.[0]
-  const budget=match?parseInt(match)*(/k/i.test(match)?1000:1):0
+  const match=q.replaceAll(',','').match(/\b\d{1,7}(?:\s*(?:k|ha+za+r|thousand|la+kh))?\b/i)?.[0]
+  const budget=match?parseInt(match)*(/lakh|laakh/i.test(match)?100000:/[a-z]/i.test(match)?1000:1):0
   if(intent==='terms'&&!/gateway/i.test(q))return '50% advance, then 50% on completion. Domain, hosting, publishing and third-party charges are separate. Gateway approval depends on the provider.'
   if(intent==='support'&&!budget)return 'Open My tickets to see progress, reply or attach a screenshot. For a new issue, choose Chat with Haider.'
   if(intent==='custom'&&(!web||/shop|store|portfolio|ecommerce|software|redesign|business|game/i.test(q))&&!/restaurant|food|menu/i.test(q)||/iphone|\bios\b/i.test(q))return 'This needs a custom quote. Share your features, deadline and budget using Request a quote. The listed packages cover restaurants.'
