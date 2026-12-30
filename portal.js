@@ -168,9 +168,9 @@ function thread(t){
 }
 function support(history=[]){
  show(`<small>HB Support</small><h3>How can I help?</h3><div class="actions"><button class="pill hot" id="human">Chat with Haider</button>${whatsapp}<button class="pill" data-portal>My tickets</button></div>
- <div class="thread" aria-live="polite"><p>Ask about packages, or send a private message to Haider. Replies from Haider may take time.</p></div>
+ <div class="thread" aria-live="polite"><p>Salam! Tell me what you want to build and your budget. English aur Roman Urdu dono chalein ge. ${session?'':'Sign in via My tickets for Gemini, or use the local package guide here.'}</p></div>
  <form><label>Ask HB AI<input name="q" maxlength="600" required placeholder="Which package includes online payments?"></label><button class="pill">Ask AI ↗</button></form>
- <small id="mode"></small><p>Signed-in AI questions may be processed by Cloudflare. Keep private details out of questions. Final quotes come from Haider.</p><button class="pill" data-start>Request a quote</button>`)
+ <small id="mode"></small><p>Signed-in chat sends your recent messages to Google Gemini. Keep private details out of questions. Final quotes come from Haider.</p><button class="pill" data-start>Request a quote</button>`)
  const box=$('.thread')
  function add(role,text){
  const p=document.createElement('p');p.textContent=text;if(role==='user')p.className='mine';box.append(p);box.scrollTop=box.scrollHeight
@@ -182,23 +182,16 @@ function support(history=[]){
  if(!q)return
  const v=version
  history.push({role:'user',content:q});add('user',q);$('#panel form').reset()
- $('#mode').textContent='Checking packages…'
+ $('#mode').textContent='Processing your question…'
  let answer,mode='HB AI'
  try{
- if(globalThis.LanguageModel && await LanguageModel.availability()==='available'){
- const model=await LanguageModel.create()
- try{
- answer=await model.prompt('You are HB AI for Haider Baloch. Answer in under 70 words using only the restaurant catalog, in PKR. 50% advance, balance at completion. For other services direct to a custom quote. Do not promise actions or prices outside this data. Catalog rows are name, price, delivery days, support days, details. '+JSON.stringify(plans)+' Conversation: '+JSON.stringify(history.slice(-5)))
- mode='HB AI · On device'
- }finally{model.destroy()}
- }else{
  if(!session)throw Error()
- const res=await request('/functions/v1/hb-ai','POST',{messages:history.slice(-5)})
+ const res=await request('/functions/v1/hb-ai','POST',{messages:history.slice(-9)})
  if(!res.answer)throw Error()
  answer=res.answer
- }
+ mode='HB AI · Google Gemini'
  }catch{
- mode='Local package advisor'
+ mode=session?'Gemini unavailable · Local package advisor':'Local package advisor'
  answer=advisor(q)
  }
  if(v!==version)return
